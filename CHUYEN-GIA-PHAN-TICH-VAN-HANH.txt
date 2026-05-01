@@ -1,0 +1,84 @@
+PHẦN 1:
+1.True Margin Heatmap: shipping_group x category
+
+- Streetwear là danh mục mang lại lợi nhuận trung bình (true_margin) cao nhất và ổn định nhất trên mọi phân khúc phí vận chuyển. Đặc biệt, ở ba nhóm phí vận chuyển từ thấp đến trung bình (dưới 2.59), biên lợi nhuận duy trì ở mức đỉnh (trên 3000 đơn vị), thể hiện qua màu xanh đậm đồng nhất.
+
+- Ảnh hưởng của Phí vận chuyển (Shipping Fee): Có một sự sụt giảm lợi nhuận rõ rệt khi phí vận chuyển rơi vào nhóm cao nhất (2.59 - 32.0).
+
++ Nhóm Outdoor chịu ảnh hưởng nặng nhất, lợi nhuận giảm xuống mức thấp nhất toàn biểu đồ (màu vàng nhạt, xấp xỉ 1000 đơn vị).
+
++ Casual và GenZ cũng ghi nhận mức giảm đáng kể về vùng màu xanh nhạt khi phí vận chuyển tăng cao.
+
+- So sánh giữa các danh mục: Trong điều kiện phí vận chuyển thấp, GenZ có biên lợi nhuận nhỉnh hơn so với Casual và Outdoor. Tuy nhiên, khi phí vận chuyển tăng lên, lợi nhuận của GenZ và Casual bắt đầu hội tụ về mức tương đương nhau.
+
+Insight: Dữ liệu cho thấy danh mục Streetwear có khả năng "kháng" lại sự tác động của chi phí vận chuyển tốt nhất, chứng tỏ đây là nhóm sản phẩm có giá trị cao hoặc cấu trúc giá đủ tốt để bù đắp chi phí logistics. Ngược lại, các nhóm Outdoor và Casual đang bị tổn thương nặng nề về mặt lợi nhuận khi phí vận chuyển tăng cao. Sàn thương mại điện tử cần cân nhắc việc điều chỉnh lại chính sách vận chuyển hoặc áp dụng mức giá sàn tối thiểu (Minimum Order Value) cho nhóm Outdoor để đảm bảo lợi nhuận trung bình không bị kéo xuống quá thấp trong các đơn vị vận chuyển xa/cồng kềnh.
+
+2.Loss Driver Comparison: ship_impact x discount_impact
+
+Discount_impact là nguyên nhân chính dẫn đến các đơn hàng bị lỗ (true_margin < 0). Giá trị trung bình của khoản giảm giá (discount amount) trong các đơn hàng lỗ vượt mức 2500 đơn vị, chiếm tỷ trọng áp đảo trong biểu đồ.
+
+Ship_impact (phí vận chuyển) đóng góp một phần rất nhỏ vào việc gây ra thua lỗ so với yếu tố giảm giá. Cột biểu đồ của ship_impact gần như nằm sát trục hoành, cho thấy chi phí vận chuyển không phải là "thủ phạm" chính khiến biên lợi nhuận bị âm trong tập dữ liệu này.
+
+Insight: Chiến lược khuyến mãi hiện tại đang là yếu tố "bào mòn" lợi nhuận trực tiếp nhất. Việc lạm dụng mã giảm giá hoặc mức giảm giá quá sâu đã khiến doanh thu thu về không đủ bù đắp giá vốn và chi phí. Để khắc phục tình trạng thua lỗ, sàn thương mại điện tử cần kiểm soát lại trần giảm giá (discount cap) hoặc thắt chặt điều kiện áp dụng mã giảm giá, thay vì tập trung vào việc cắt giảm chi phí vận chuyển vì yếu tố này vốn dĩ không ảnh hưởng nhiều đến các đơn hàng đang lỗ.
+
+3. Revenue vs Profit: Revenue x True_margin 
+- Đường ranh giới hòa vốn (Break-even line): Đường kẻ ngang màu đỏ tại mức y = 0 phân chia rõ rệt các đơn hàng có lãi (phía trên) và các đơn hàng đang chịu lỗ (phía dưới).
+- Sự phân hóa theo doanh thu: * Khi Revenue (Doanh thu) thấp (dưới 50,000), các điểm dữ liệu tập trung khá sát đường đỏ, cho thấy biên độ lãi/lỗ nhỏ.
++Khi Revenue tăng lên, độ phân tán (variance) mở rộng rất mạnh theo cả hai hướng. Đặc biệt, có một lượng lớn đơn hàng có doanh thu cao (từ 50,000 đến 150,000) nhưng lại nằm sâu dưới đường hòa vốn, với mức lỗ có thể lên tới -80,000.
++Có một số ít đơn hàng ngoại lai (outliers) có doanh thu cực cao (trên 200,000) nhưng lợi nhuận vẫn chỉ xấp xỉ mức hòa vốn hoặc lãi rất ít.
+-Mối quan hệ: Biểu đồ không cho thấy một xu hướng tuyến tính rõ ràng rằng "cứ doanh thu cao là sẽ có lãi cao". Ngược lại, rủi ro thua lỗ nặng dường như tỷ lệ thuận với quy mô doanh thu của đơn hàng.
+Insight: Biểu đồ cho thấy không có một ngưỡng doanh thu "an toàn" tuyệt đối.Vấn đề nằm ở cấu trúc chi phí (đã được định nghĩa trong code gồm: COGS, ship fee, và discount). Các đơn hàng doanh thu lớn nhưng lỗ nặng cho thấy mức chiết khấu (discount) hoặc giá vốn (COGS) đang không được kiểm soát theo tỷ lệ thuận với doanh thu. Doanh nghiệp cần thiết lập một quy tắc chặn dưới cho true_margin, đảm bảo rằng khi doanh thu tăng, các khoản giảm giá không được phép vượt quá một tỷ lệ phần trăm nhất định so với tổng giá trị đơn hàng để tránh tình trạng "càng bán càng lỗ".
+
+4. Profit Distribution by Shipping Group: shipping_group x true_margin
+
+Phân phối lợi nhuận theo nhóm phí vận chuyển:
+
++Ba nhóm phí vận chuyển đầu tiên (từ -0.001 đến 2.59) có dải lợi nhuận trung vị (median) nằm trên đường màu đỏ (lợi nhuận dương), cho thấy đa số đơn hàng ở các nhóm này vẫn đang có lãi nhẹ.
+
++Riêng nhóm có phí vận chuyển cao nhất (2.59, 32.0], hộp biểu đồ (boxplot) bị nén chặt và sát mức 0, cho thấy lợi nhuận ở nhóm này cực kỳ thấp và kém ổn định.
+
+Các điểm ngoại lai (Outliers): Cả 4 nhóm đều xuất hiện một lượng lớn các điểm ngoại lai ở cả hai phía:
+
++Phía trên (Lãi cao): Có nhiều đơn hàng đạt lợi nhuận đột biến lên đến 60,000 - 80,000.
+
++Phía dưới (Lỗ nặng): Số lượng điểm lỗ nặng (xuống tới -80,000) xuất hiện dày đặc ở tất cả các nhóm phí vận chuyển. Điều này củng cố nhận định từ các biểu đồ trước: phí vận chuyển không phải là nguyên nhân duy nhất gây lỗ, mà là do cấu trúc đơn hàng (giá vốn và giảm giá).
+
+Insight: Doanh nghiệp cần thực hiện các hành động sau:
+
+Xử lý nhóm phí vận chuyển cao: Với nhóm (2.59, 32.0], biên lợi nhuận quá mỏng không đủ bù đắp rủi ro. Sàn cần xem xét tăng phí vận chuyển thu từ khách hoặc thiết lập giá trị đơn hàng tối thiểu cao hơn cho nhóm này.
+
+Rà soát các đơn hàng "lỗ sâu": Vì nhóm lỗ nặng (đuôi dưới dài) xuất hiện ở mọi phân khúc vận chuyển, cần một bộ quy tắc (rule-based) để tự động từ chối hoặc cảnh báo các đơn hàng có discount_amount quá lớn so với revenue.
+
+Tận dụng nhóm lãi cao: Nghiên cứu đặc điểm của các đơn hàng lãi đột biến (phía trên) để nhân rộng mô hình (ví dụ: tập trung quảng bá các combo sản phẩm có biên lợi nhuận tốt tương tự).
+
+PHẦN 2:
+1.Distribution of Delivery Time: Delivery_time (Days) x Frequency
+
+Hình dạng phân phối: Biểu đồ Histogram cho thấy thời gian giao hàng tuân theo quy luật phân phối chuẩn (Normal Distribution) rất điển hình. Dữ liệu tập trung mật độ cao nhất ở giữa và giảm dần về hai phía.
+
+Thời gian giao hàng phổ biến: Phần lớn các đơn hàng được giao trong khoảng từ 5 đến 7 ngày. Đây là khoảng thời gian chiếm ưu thế tuyệt đối với số lượng đơn hàng vượt mức 80,000 cho mỗi cột mốc ngày.
+
+Phạm vi giao hàng (Range): Thời gian giao hàng nhanh nhất ghi nhận là 2 ngày và chậm nhất là 10 ngày. Tuy nhiên, tỷ lệ các đơn hàng cực nhanh (2 ngày) hoặc cực chậm (10 ngày) chiếm tỷ trọng khá thấp trong tổng thể.
+
+Tính đối xứng: Biểu đồ có tính đối xứng cao qua trục 6 ngày, cho thấy quy trình vận hành logistic đang khá ổn định và có thể dự báo được.
+
+Insight: Nhìn biểu đồ, ta có thể thấy thời gian giao hàng đang duy trì ở mức trung bình là 6 ngày. Để nâng cao trải nghiệm khách hàng (đặc biệt là nhóm Non-Deal_hunter vốn ưu tiên tốc độ giao hàng), sàn cần tìm cách dịch chuyển "đỉnh" của biểu đồ này về phía bên trái (mốc 3-4 ngày). Việc thời gian giao hàng tập trung quá nhiều vào mốc 5-7 ngày có thể là một rào cản cạnh tranh nếu các đối thủ khác đang làm tốt hơn ở ngưỡng 2-4 ngày.
+
+2.Cancel Rate: Late vs On-time (is_late x Cancel Rate)
+
+Nhóm On-time (is_late = False): Tỷ lệ hủy đơn hàng ở mức rất cao, đạt gần 0.27 (tương đương 27%). Đây là một con số bất thường đối với các đơn hàng được giao đúng hạn.
+
+Nhóm Late (is_late = True): Tỷ lệ hủy đơn hàng hiển thị trên biểu đồ gần như bằng 0. Điều này tạo ra một nghịch lý so với kỳ vọng thông thường (thông thường hàng giao trễ mới dễ bị hủy).
+
+Sự tương quan ngược: Biểu đồ cho thấy một mối quan hệ nghịch biến cực đoan, trong đó việc giao hàng đúng hạn lại đi kèm với tỷ lệ hủy đơn cao vượt trội.
+
+Insight: Dữ liệu này phản ánh một tình trạng phi logic trong vận hành hoặc có thể là sai số trong cách gắn nhãn dữ liệu (Data Labelling).
+
+Vấn đề dữ liệu: Rất có thể định nghĩa "is_late" đang bị ngược, hoặc các đơn hàng bị hủy đã được hệ thống mặc định đánh dấu là "False" cho biến is_late vì chúng chưa kịp đi đến bước giao hàng cuối cùng để xác định trễ hạn. Nếu dữ liệu là chính xác, có thể khách hàng trên sàn này có xu hướng hủy đơn cực nhanh ngay sau khi đặt (đặt nhầm, đổi ý) trước khi đơn hàng kịp phát sinh trạng thái "trễ".
+-> Cần kiểm tra lại định nghĩa biến is_late trong code và đối chiếu với quy trình ghi nhận đơn hủy (Cancellation flow) để xác định tại sao các đơn giao đúng hạn lại có tỷ lệ hủy cao đột biến như vậy.
+
+2.Cancel Risk vs Delivery Time: Delivery Time x Cancelled (0/1)
+-Tương quan giữa thời gian giao và việc hủy đơn: Biểu đồ scatter plot cho thấy tất cả các điểm dữ liệu đều tập trung tại giá trị $y = 0$. Điều này đồng nghĩa với việc trong tập dữ liệu này, các đơn hàng đã hoàn tất việc giao hàng (có ghi nhận delivery_time từ 2 đến 10 ngày) đều có trạng thái là không bị hủy.
+-Đường ngưỡng (Threshold): Một đường kẻ dọc được thiết lập tại mốc 4 ngày (plt.axvline(4)), ám chỉ đây là mục tiêu hoặc ngưỡng kỳ vọng về thời gian giao hàng an toàn. Tuy nhiên, dù thời gian giao hàng thực tế kéo dài đến 10 ngày, ghi nhận về việc hủy đơn vẫn bằng 0.
+-Đặc điểm dữ liệu: Không có bất kỳ điểm dữ liệu nào xuất hiện ở mức $y = 1$ (Trạng thái đã hủy). Điều này cho thấy một khi đơn hàng đã đi vào quy trình vận chuyển và có ngày giao hàng thực tế, rủi ro khách hàng hủy đơn là cực thấp hoặc không tồn tại.
+Insight: Dữ liệu chỉ ra rằng thời gian giao hàng lâu không phải là nguyên nhân trực tiếp dẫn đến việc hủy đơn sau khi hàng đã xuất kho. Khách hàng sẵn sàng chờ đợi lên đến 10 ngày mà không thực hiện thao tác hủy.Kết hợp với biểu đồ trước đó (tỷ lệ hủy đơn cao ở nhóm "đúng hạn"), có thể kết luận việc hủy đơn chủ yếu xảy ra ở giai đoạn đầu (ngay sau khi đặt hàng hoặc trước khi đơn hàng được đơn vị vận chuyển tiếp nhận). Một khi vượt qua "điểm nóng" 4 ngày đầu tiên và đơn hàng ở trạng thái đang giao, tâm lý khách hàng sẽ ổn định và cam kết nhận hàng cao hơn. Do đó, sàn nên tập trung tối ưu hóa tốc độ xử lý đơn hàng ở giai đoạn xác nhận và đóng gói để giảm thiểu tỷ lệ hủy sớm.
